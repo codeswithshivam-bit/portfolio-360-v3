@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  html {
+    font-family: var(--font-sans);
+    background-color: #070708;
+    color: #f5f5f7;
+    scroll-behavior: auto;
+  }
+  body { overflow-x: hidden; }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono-code { font-family: var(--font-mono); }
+
+@media (pointer: fine) {
+  body, a, button { cursor: none; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-33.3333%); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+html.light-theme {
+  background-color: #fcfbf7;
+  color: #1c1917;
+}
+
+html.light-theme body,
+html.light-theme .bg-\[\#070708\] {
+  background-color: #fcfbf7 !important;
+  color: #1c1917 !important;
+}
+
+/* Soft warm champagne-cream alternating sections */
+html.light-theme .bg-\[\#09090b\],
+html.light-theme .bg-\[\#0a0a0c\] {
+  background: linear-gradient(180deg, #f8f5ec 0%, #f4efe2 100%) !important;
+}
+
+/* Crisp white cards with warm golden shadow & border */
+html.light-theme .bg-\[\#0b0b0e\],
+html.light-theme .bg-\[\#0c0c0f\],
+html.light-theme .bg-\[\#0c0c10\],
+html.light-theme .bg-\[\#0d0d10\],
+html.light-theme .bg-\[\#0d0d11\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 12px 32px -12px rgba(180, 131, 40, 0.14), 0 2px 8px rgba(28, 25, 23, 0.04) !important;
+}
+
+/* Rich espresso-charcoal primary typography */
+html.light-theme .text-white {
+  color: #1c1917 !important;
+}
+
+/* Warm antique gold & bronze accents on section eyebrows, stats & highlights */
+html.light-theme p.font-mono-code,
+html.light-theme span.font-mono-code,
+html.light-theme div.font-mono-code {
+  color: #9a6b16 !important;
+}
+
+html.light-theme .text-white\/95,
+html.light-theme .text-white\/90,
+html.light-theme .text-white\/85,
+html.light-theme .text-white\/80 {
+  color: #292524 !important;
+}
+
+html.light-theme .text-white\/75,
+html.light-theme .text-white\/70,
+html.light-theme .text-white\/65,
+html.light-theme .text-white\/60 {
+  color: #57534e !important;
+}
+
+html.light-theme .text-white\/55,
+html.light-theme .text-white\/50,
+html.light-theme .text-white\/45,
+html.light-theme .text-white\/40 {
+  color: #78716c !important;
+}
+
+html.light-theme .text-white\/30,
+html.light-theme .text-white\/25 {
+  color: rgba(180, 131, 40, 0.45) !important;
+}
+
+/* Golden hairline borders & dividers */
+html.light-theme .border-white\/10,
+html.light-theme .border-white\/12,
+html.light-theme .border-white\/15,
+html.light-theme .border-white\/20,
+html.light-theme .border-white\/25,
+html.light-theme .border-white\/30 {
+  border-color: rgba(198, 151, 63, 0.28) !important;
+}
+
+html.light-theme .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(198, 151, 63, 0.22) !important;
+}
+
+/* Luxurious Gold Gradient Primary Buttons */
+html.light-theme .bg-white,
+html.light-theme a.bg-white,
+html.light-theme button.bg-white {
+  background: linear-gradient(135deg, #d4a442 0%, #b48328 100%) !important;
+  color: #ffffff !important;
+  border-color: #b48328 !important;
+  box-shadow: 0 8px 20px -6px rgba(180, 131, 40, 0.45) !important;
+}
+
+html.light-theme a.bg-white:hover,
+html.light-theme button.bg-white:hover {
+  background: linear-gradient(135deg, #dfb150 0%, #9f711e 100%) !important;
+}
+
+/* Secondary pill buttons with champagne tint */
+html.light-theme .bg-white\/5,
+html.light-theme .bg-white\/10,
+html.light-theme .bg-white\/\[0\.04\] {
+  background-color: rgba(212, 164, 66, 0.1) !important;
+}
+
+html.light-theme .bg-black\/40,
+html.light-theme .bg-black\/30,
+html.light-theme .bg-black {
+  background-color: #f6f0e2 !important;
+  color: #1c1917 !important;
+}
+
+/* Project case artboards in warm ivory, gold & rose-amber */
+html.light-theme #work .bg-gradient-to-br {
+  background: linear-gradient(135deg, #fffdf9 0%, #f8efd9 55%, #f1dfc0 100%) !important;
+}
+
+/* Inputs & selects in Light Mode */
+html.light-theme input,
+html.light-theme textarea,
+html.light-theme select {
+  background-color: transparent !important;
+  color: #1c1917 !important;
+  border-color: rgba(180, 131, 40, 0.35) !important;
+}
+
+html.light-theme input::placeholder,
+html.light-theme textarea::placeholder {
+  color: #a8a29e !important;
+}
+
+html.light-theme select option {
+  background-color: #fcfbf7 !important;
+  color: #1c1917 !important;
+}
+
+/* Navbar light header */
+html.light-theme header {
+  border-color: rgba(198, 151, 63, 0.25) !important;
+}
+
+html.light-theme .light-hero-canvas {
+  mix-blend-mode: multiply;
+  filter: contrast(1.08) brightness(0.96) saturate(1.1);
+}
+
+/* Color accents for sections below the 360 hero (dark mode) */
+:root:not(.light-theme) section ~ section,
+:root:not(.light-theme) footer {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(168, 85, 247, 0.13), transparent 40%),
+    radial-gradient(circle at 86% 24%, rgba(244, 63, 94, 0.10), transparent 38%),
+    radial-gradient(circle at 52% 88%, rgba(34, 211, 238, 0.10), transparent 44%);
+}
+
+:root:not(.light-theme) section ~ section h2,
+:root:not(.light-theme) section ~ section h3 {
+  background: linear-gradient(90deg, #ffffff 0%, #e879f9 45%, #38bdf8 78%, #fde047 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.light-theme) section ~ section [class*="border-white"],
+:root:not(.light-theme) footer [class*="border-white"] {
+  border-color: rgba(192, 132, 252, 0.25);
+}
+
+:root:not(.light-theme) section ~ section [class*="border-white"]:hover,
+:root:not(.light-theme) footer [class*="border-white"]:hover {
+  border-color: rgba(244, 114, 182, 0.55);
+}
+
+/* Scroll & hover animations for sections below the 360 hero */
+@keyframes subtleDrift {
+  0%, 100% {
+    background-position: 0% 0%, 100% 0%, 50% 100%;
+  }
+  50% {
+    background-position: 8% 12%, 92% 14%, 46% 88%;
+  }
+}
+
+section ~ section,
+footer {
+  animation: subtleDrift 18s ease-in-out infinite;
+}
+
+section ~ section [class*="rounded-"],
+footer [class*="rounded-"] {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background-color 0.35s ease;
+}
+
+section ~ section [class*="rounded-"]:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 38px -12px rgba(168, 85, 247, 0.28),
+    0 6px 20px -8px rgba(244, 63, 94, 0.20);
+}
+
+section ~ section a,
+section ~ section button,
+footer a,
+footer button {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.25s ease,
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+}
+
+section ~ section a:active,
+section ~ section button:active {
+  transform: scale(0.97);
+}
+
+/* Extra detail & motion for sections below the 360 hero */
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+}
+
+.below-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #f43f5e, #facc15);
+  box-shadow: 0 0 14px rgba(217, 70, 239, 0.55);
+}
+
+section ~ section article,
+section ~ section [class*="rounded-2xl"],
+section ~ section [class*="rounded-xl"],
+footer [class*="rounded-2xl"],
+footer [class*="rounded-xl"] {
+  position: relative;
+  overflow: hidden;
+}
+
+section ~ section article::before,
+section ~ section [class*="rounded-2xl"]::before,
+section ~ section [class*="rounded-xl"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 114, 182, 0.10),
+    rgba(56, 189, 248, 0.08),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+section ~ section article:hover::before,
+section ~ section [class*="rounded-2xl"]:hover::before,
+section ~ section [class*="rounded-xl"]:hover::before {
+  animation: sheenSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+section ~ section [class*="rounded-full"].w-1\.5,
+section ~ section [class*="rounded-full"].w-2,
+section ~ section span[class*="animate-pulse"] {
+  animation: softPulse 2.6s ease-in-out infinite;
+}
+
+/* Transparent cursor spotlight below the 360 hero */
+section ~ section article::after,
+section ~ section [class*="rounded-2xl"]::after,
+section ~ section [class*="rounded-xl"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    transparent,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+section ~ section article:hover::after,
+section ~ section [class*="rounded-2xl"]:hover::after,
+section ~ section [class*="rounded-xl"]:hover::after {
+  opacity: 0;
+}
+
+html.light-theme section ~ section article::after,
+html.light-theme section ~ section [class*="rounded-2xl"]::after,
+html.light-theme section ~ section [class*="rounded-xl"]::after {
+  background: radial-gradient(
+    300px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    transparent,
+    transparent
+  );
+}
+
+.below-section-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  background: rgba(14, 12, 24, 0.82);
+  border: 1px solid rgba(217, 70, 239, 0.38);
+  color: #f5f5f7;
+  box-shadow: 0 12px 30px rgba(168, 85, 247, 0.25);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.below-section-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+html.light-theme .below-section-pill {
+  background: rgba(252, 251, 247, 0.9);
+  border-color: rgba(168, 85, 247, 0.28);
+  color: #09090b;
+}
