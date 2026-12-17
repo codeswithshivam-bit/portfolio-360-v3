@@ -393,3 +393,1120 @@ html.light-theme .below-section-pill {
   border-color: rgba(168, 85, 247, 0.28);
   color: #09090b;
 }
+
+/* =========================================================
+   SIGNATURE LIGHT THEME TEXT & BLOCK ANIMATIONS
+   ========================================================= */
+
+@keyframes lightTextFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes lightBlockPrism {
+  0% {
+    transform: translateX(-145%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+@keyframes lightAuraPulse {
+  0%, 100% {
+    box-shadow:
+      0 12px 30px -12px rgba(37, 99, 235, 0.16),
+      0 6px 18px -10px rgba(225, 29, 72, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 18px 38px -10px rgba(124, 58, 237, 0.22),
+      0 8px 24px -8px rgba(234, 88, 12, 0.16);
+  }
+}
+
+@keyframes lightUnderlineGrow {
+  0% {
+    transform: scaleX(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.35);
+    opacity: 0.55;
+  }
+}
+
+html.light-theme body,
+html.light-theme .min-h-screen {
+  background-color: #fcfbf7;
+  color: #0f172a;
+}
+
+/* Flowing editorial gradient text for light-theme headings */
+html.light-theme h1,
+html.light-theme section ~ section h2,
+html.light-theme section ~ section h3 {
+  background: linear-gradient(
+    105deg,
+    #0f172a 0%,
+    #2563eb 28%,
+    #7c3aed 54%,
+    #e11d48 78%,
+    #ea580c 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lightTextFlow 9s ease-in-out infinite;
+}
+
+/* Animated accent rule beneath light-theme section h2 headings */
+html.light-theme section ~ section h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+html.light-theme section ~ section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #e11d48, #ea580c, #059669);
+  animation: lightUnderlineGrow 5.5s ease-in-out infinite;
+}
+
+/* Rich light-theme blocks & cards with prism sheen and breathing aura */
+html.light-theme section ~ section article,
+html.light-theme section ~ section [class*="rounded-2xl"],
+html.light-theme section ~ section [class*="rounded-xl"],
+html.light-theme footer [class*="rounded-2xl"],
+html.light-theme footer [class*="rounded-xl"] {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  border-color: rgba(99, 102, 241, 0.24);
+  animation: lightAuraPulse 6.5s ease-in-out infinite;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease,
+    background-color 0.35s ease;
+}
+
+html.light-theme section ~ section article:hover,
+html.light-theme section ~ section [class*="rounded-2xl"]:hover,
+html.light-theme section ~ section [class*="rounded-xl"]:hover {
+  transform: translateY(-7px) scale(1.012);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(225, 29, 72, 0.52);
+  box-shadow:
+    0 24px 48px -14px rgba(37, 99, 235, 0.22),
+    0 12px 26px -10px rgba(225, 29, 72, 0.18);
+}
+
+/* Prismatic light sweep across blocks on hover */
+html.light-theme section ~ section article::before,
+html.light-theme section ~ section [class*="rounded-2xl"]::before,
+html.light-theme section ~ section [class*="rounded-xl"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 52%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(37, 99, 235, 0.13),
+    rgba(124, 58, 237, 0.14),
+    rgba(225, 29, 72, 0.12),
+    rgba(234, 88, 12, 0.10),
+    transparent
+  );
+  transform: translateX(-145%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+html.light-theme section ~ section article:hover::before,
+html.light-theme section ~ section [class*="rounded-2xl"]:hover::before,
+html.light-theme section ~ section [class*="rounded-xl"]:hover::before {
+  animation: lightBlockPrism 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp body copy & interactive buttons/badges in light mode */
+html.light-theme section ~ section p,
+html.light-theme section ~ section li {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+html.light-theme section ~ section article:hover p {
+  color: #1e293b;
+}
+
+html.light-theme section ~ section a,
+html.light-theme section ~ section button,
+html.light-theme footer a,
+html.light-theme footer button {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease;
+}
+
+html.light-theme section ~ section a:hover,
+html.light-theme section ~ section button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow: 0 10px 22px -6px rgba(124, 58, 237, 0.26);
+}
+
+html.light-theme section ~ section a:active,
+html.light-theme section ~ section button:active {
+  transform: scale(0.97);
+}
+
+html.light-theme ::selection {
+  background: rgba(124, 58, 237, 0.22);
+  color: #1e1b4b;
+}
+
+/* =========================================================
+   QUICK-ACTION DOCK, CLICK RIPPLE & TACTILE MICRO-EFFECTS
+   ========================================================= */
+
+@keyframes dockSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+.below-quick-dock {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.below-quick-dock.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.below-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  background: rgba(14, 12, 24, 0.82);
+  border: 1px solid rgba(217, 70, 239, 0.35);
+  color: #f5f5f7;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.below-dock-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 12px 28px rgba(168, 85, 247, 0.28);
+}
+
+.below-dock-btn:active {
+  transform: scale(0.96);
+}
+
+html.light-theme .below-dock-btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(245, 243, 255, 0.94));
+  border: 1px solid rgba(99, 102, 241, 0.32);
+  color: #1e1b4b;
+  box-shadow:
+    0 12px 28px -6px rgba(79, 70, 229, 0.22),
+    0 4px 12px -4px rgba(236, 72, 153, 0.16);
+}
+
+html.light-theme .below-dock-btn:hover {
+  border-color: rgba(225, 29, 72, 0.55);
+  box-shadow:
+    0 16px 32px -6px rgba(124, 58, 237, 0.26),
+    0 6px 16px -4px rgba(225, 29, 72, 0.2);
+}
+
+/* Tactile click ripple inside lower-section buttons & links */
+section ~ section a,
+section ~ section button,
+footer a,
+footer button {
+  position: relative;
+  overflow: hidden;
+}
+
+.click-ripple-ring {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.45), rgba(56, 189, 248, 0.2), transparent 70%);
+  animation: rippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 2;
+}
+
+html.light-theme .click-ripple-ring {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.35), rgba(225, 29, 72, 0.2), transparent 70%);
+}
+
+/* =========================================================
+   01 / ABOUT SECTION — COLORS, GLOWS & MOTION
+   ========================================================= */
+
+@keyframes aboutGlowDrift {
+  0%, 100% {
+    background-position: 12% 25%, 88% 72%;
+  }
+  50% {
+    background-position: 20% 35%, 80% 60%;
+  }
+}
+
+@keyframes aboutPortraitFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Dark theme #about accents */
+:root:not(.light-theme) #about {
+  background-image:
+    radial-gradient(circle at 12% 25%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(192, 132, 252, 0.14), transparent 44%);
+  animation: aboutGlowDrift 14s ease-in-out infinite;
+}
+
+:root:not(.light-theme) #about img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+:root:not(.light-theme) #about img:hover {
+  transform: scale(1.03);
+  filter: contrast(1.05) saturate(1.08);
+}
+
+:root:not(.light-theme) #about [class*="grid"] > div,
+:root:not(.light-theme) #about [class*="flex"] > div {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+:root:not(.light-theme) #about [class*="grid"] > div:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.25);
+}
+
+/* Light theme #about accents */
+html.light-theme #about {
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(37, 99, 235, 0.13), transparent 44%),
+    radial-gradient(circle at 86% 74%, rgba(225, 29, 72, 0.12), transparent 44%);
+  animation: aboutGlowDrift 14s ease-in-out infinite;
+}
+
+html.light-theme #about img {
+  border-radius: 12px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+html.light-theme #about img:hover {
+  transform: scale(1.025);
+  box-shadow: 0 16px 34px -10px rgba(79, 70, 229, 0.25);
+}
+
+#about .about-portrait-wrap {
+  animation: aboutPortraitFloat 6s ease-in-out infinite;
+}
+
+/* =========================================================
+   EXTRA POLISH & KINETIC EFFECTS FOR #ABOUT & LOWER SECTIONS
+   ========================================================= */
+
+@keyframes aboutFrameHalo {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(56, 189, 248, 0.28),
+      0 14px 34px -10px rgba(56, 189, 248, 0.22),
+      0 6px 20px -8px rgba(192, 132, 252, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(244, 114, 182, 0.42),
+      0 18px 42px -8px rgba(192, 132, 252, 0.28),
+      0 8px 24px -6px rgba(34, 211, 238, 0.22);
+  }
+}
+
+@keyframes aboutStatShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#about .about-portrait-wrap {
+  animation: aboutPortraitFloat 6s ease-in-out infinite, aboutFrameHalo 7s ease-in-out infinite;
+  border-radius: 16px;
+}
+
+:root:not(.light-theme) #about [class*="grid"] > div:hover .text-2xl,
+:root:not(.light-theme) #about [class*="grid"] > div:hover .text-3xl,
+:root:not(.light-theme) #about [class*="grid"] > div:hover [class*="font-bold"] {
+  background: linear-gradient(90deg, #38bdf8, #e879f9, #facc15);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aboutStatShimmer 3s ease infinite;
+}
+
+html.light-theme #about [class*="grid"] > div:hover .text-2xl,
+html.light-theme #about [class*="grid"] > div:hover .text-3xl,
+html.light-theme #about [class*="grid"] > div:hover [class*="font-bold"] {
+  background: linear-gradient(90deg, #2563eb, #db2777, #ea580c);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aboutStatShimmer 3s ease infinite;
+}
+
+/* =========================================================
+   #ABOUT RIGHT-COLUMN BOX SHAPE, SIZE & FLOATING TEXT
+   ========================================================= */
+
+@keyframes aboutTextFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (min-width: 1024px) {
+  #about .lg\:col-span-8 {
+    border-radius: 28px;
+    padding: 28px 30px;
+    margin-right: -8px;
+    border: 1px solid rgba(192, 132, 252, 0.24);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(56, 189, 248, 0.025) 55%,
+      rgba(244, 114, 182, 0.03)
+    );
+    box-shadow:
+      0 20px 46px -18px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.4s ease;
+  }
+
+  #about .lg\:col-span-8:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: rgba(244, 114, 182, 0.45);
+    box-shadow:
+      0 26px 56px -16px rgba(168, 85, 247, 0.24),
+      0 10px 26px -12px rgba(56, 189, 248, 0.18);
+  }
+
+  html.light-theme #about .lg\:col-span-8 {
+    border-radius: 28px;
+    border-color: rgba(99, 102, 241, 0.26);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.88),
+      rgba(238, 242, 255, 0.78) 55%,
+      rgba(253, 242, 248, 0.82)
+    );
+    box-shadow:
+      0 22px 48px -18px rgba(79, 70, 229, 0.18),
+      0 8px 20px -12px rgba(225, 29, 72, 0.12);
+  }
+}
+
+#about .lg\:col-span-8 > h2,
+#about .lg\:col-span-8 > p {
+  animation: aboutTextFloat 5.5s ease-in-out infinite;
+}
+
+#about .lg\:col-span-8 > p:nth-of-type(2) {
+  animation-delay: 0.9s;
+}
+
+/* =========================================================
+   #ABOUT LEFT-COLUMN BOX SHAPE, SIZE & EXTRA EFFECTS
+   ========================================================= */
+
+@keyframes aboutLeftColumnFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes aboutLeftBorderShift {
+  0%, 100% {
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow:
+      0 18px 42px -14px rgba(56, 189, 248, 0.20),
+      0 8px 24px -10px rgba(192, 132, 252, 0.14);
+  }
+  50% {
+    border-color: rgba(244, 114, 182, 0.45);
+    box-shadow:
+      0 22px 48px -12px rgba(192, 132, 252, 0.24),
+      0 10px 26px -10px rgba(34, 211, 238, 0.18);
+  }
+}
+
+#about .lg\:col-span-4 {
+  border-radius: 34px 18px 34px 18px;
+  padding: 20px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(56, 189, 248, 0.03) 50%,
+    rgba(192, 132, 252, 0.04) 100%
+  );
+  animation: aboutLeftColumnFloat 6.2s ease-in-out infinite, aboutLeftBorderShift 7.5s ease-in-out infinite;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+  #about .lg\:col-span-4 {
+    transform: scale(1.025);
+    transform-origin: top center;
+  }
+
+  #about .lg\:col-span-4:hover {
+    transform: translateY(-5px) scale(1.045);
+  }
+}
+
+#about .lg\:col-span-4 .about-portrait-wrap,
+#about .lg\:col-span-4 img {
+  border-radius: 24px 12px 24px 12px;
+}
+
+html.light-theme #about .lg\:col-span-4 {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(238, 242, 255, 0.84) 52%,
+    rgba(253, 242, 248, 0.86) 100%
+  );
+  border-color: rgba(99, 102, 241, 0.30);
+  box-shadow:
+    0 20px 44px -14px rgba(79, 70, 229, 0.18),
+    0 8px 22px -10px rgba(225, 29, 72, 0.12);
+}
+
+html.light-theme #about .lg\:col-span-4:hover {
+  border-color: rgba(225, 29, 72, 0.50);
+  box-shadow:
+    0 26px 52px -12px rgba(79, 70, 229, 0.24),
+    0 12px 26px -8px rgba(225, 29, 72, 0.18);
+}
+
+/* =========================================================
+   WHITE / LIGHT SIDE REFINEMENT & MICRO-POLISH
+   ========================================================= */
+
+@keyframes lightCardBorderPulse {
+  0%, 100% {
+    border-color: rgba(79, 70, 229, 0.24);
+  }
+  50% {
+    border-color: rgba(225, 29, 72, 0.42);
+  }
+}
+
+/* Fix status row spacing inside left card in light mode */
+html.light-theme #about .lg\:col-span-4 .flex.items-center.justify-between {
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+/* Crisp highlight boxes & stats on the white side */
+html.light-theme #about [class*="grid-cols-1"][class*="sm:grid-cols-3"] > div {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.88));
+  border-color: rgba(79, 70, 229, 0.22);
+  animation: lightCardBorderPulse 6s ease-in-out infinite;
+}
+
+html.light-theme #about [class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:hover {
+  transform: translateY(-4px);
+  border-color: rgba(225, 29, 72, 0.5);
+  box-shadow: 0 14px 28px -10px rgba(79, 70, 229, 0.22);
+}
+
+/* Subtle interactive accent on lower sections in light mode */
+html.light-theme section ~ section [class*="border-slate"],
+html.light-theme section ~ section [class*="border-zinc"],
+html.light-theme section ~ section [class*="border-neutral"] {
+  border-color: rgba(79, 70, 229, 0.2);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease,
+              box-shadow 0.32s ease;
+}
+
+html.light-theme section ~ section [class*="border-slate"]:hover,
+html.light-theme section ~ section [class*="border-zinc"]:hover,
+html.light-theme section ~ section [class*="border-neutral"]:hover {
+  border-color: rgba(225, 29, 72, 0.45);
+  box-shadow: 0 14px 30px -12px rgba(79, 70, 229, 0.18);
+}
+
+/* =========================================================
+   EXPERIMENT: FULL-BLEED 360 HERO TO SCREEN EDGES
+   ========================================================= */
+main > section:first-of-type {
+  width: 100vw;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  border-radius: 0 !important;
+  padding-left: 0;
+  padding-right: 0;
+  overflow: clip;
+}
+
+main > section:first-of-type > div,
+main > section:first-of-type [class*="max-w-"] {
+  max-width: 100% !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+
+main > section:first-of-type img,
+main > section:first-of-type canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* =========================================================
+   NAVBAR TEXT, ICON MOTION & THEME COLOR EFFECTS
+   ========================================================= */
+
+@keyframes navLogoFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes navSunSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(45deg) scale(1.16);
+  }
+  100% {
+    transform: rotate(90deg) scale(1);
+  }
+}
+
+/* Brand wordmark (SHIVAM) */
+header a[href="#"],
+header a[href="/"],
+nav > div:first-child a,
+header [class*="font-display"] {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+:root:not(.light-theme) header a[href="#"]:hover,
+:root:not(.light-theme) header a[href="/"]:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, #38bdf8, #e879f9, #f43f5e, #facc15);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: navLogoFlow 4s ease infinite;
+}
+
+html.light-theme header a[href="#"]:hover,
+html.light-theme header a[href="/"]:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #e11d48, #ea580c);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: navLogoFlow 4s ease infinite;
+}
+
+/* Nav section links with animated gradient underline */
+header nav a {
+  position: relative;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #c084fc, #f43f5e);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header nav a:hover {
+  transform: translateY(-1.5px);
+}
+
+header nav a:hover::after {
+  transform: scaleX(1);
+}
+
+:root:not(.light-theme) header nav a:hover {
+  color: #f0abfc;
+}
+
+html.light-theme header nav a:hover {
+  color: #4f46e5;
+}
+
+html.light-theme header nav a::after {
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #e11d48);
+}
+
+/* Navbar icons (sun/moon & arrow up-right) */
+header svg {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+header button:hover svg {
+  animation: navSunSpin 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #facc15;
+}
+
+html.light-theme header button:hover svg {
+  color: #ea580c;
+}
+
+header a[href="#contact"]:hover svg,
+header a[href*="contact"]:hover svg {
+  transform: translate(3px, -3px) scale(1.12);
+}
+
+/* Navbar buttons (LIGHT/DARK pill & LET'S WORK TOGETHER pill) */
+:root:not(.light-theme) header button,
+:root:not(.light-theme) header a[href="#contact"] {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease,
+              background-color 0.28s ease;
+}
+
+:root:not(.light-theme) header button:hover,
+:root:not(.light-theme) header a[href="#contact"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 121, 249, 0.65);
+  box-shadow: 0 8px 22px -6px rgba(192, 132, 252, 0.35);
+}
+
+html.light-theme header button,
+html.light-theme header a[href="#contact"] {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease,
+              background-color 0.28s ease;
+}
+
+html.light-theme header button:hover,
+html.light-theme header a[href="#contact"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(79, 70, 229, 0.55);
+  box-shadow: 0 8px 22px -6px rgba(79, 70, 229, 0.25);
+}
+
+/* =========================================================
+   EXPANDED LOWER-SECTION ANIMATIONS, PILLS & CARD GLOWS
+   ========================================================= */
+
+@keyframes skillPillFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes lowerGlowSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Interactive skill & stack badges (#skills) */
+#skills [class*="inline-flex"],
+#skills span[class*="rounded-"],
+#skills button[class*="rounded-"] {
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    box-shadow 0.26s ease,
+    background-color 0.26s ease,
+    color 0.26s ease;
+}
+
+:root:not(.light-theme) #skills [class*="inline-flex"]:hover,
+:root:not(.light-theme) #skills span[class*="rounded-"]:hover,
+:root:not(.light-theme) #skills button[class*="rounded-"]:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 10px 22px -8px rgba(56, 189, 248, 0.35);
+  color: #f0f9ff;
+}
+
+html.light-theme #skills [class*="inline-flex"]:hover,
+html.light-theme #skills span[class*="rounded-"]:hover,
+html.light-theme #skills button[class*="rounded-"]:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 10px 22px -8px rgba(124, 58, 237, 0.25);
+  color: #312e81;
+}
+
+/* Work, services & contact cards/blocks hover aura */
+:root:not(.light-theme) #work article:hover,
+:root:not(.light-theme) #services article:hover,
+:root:not(.light-theme) #contact article:hover,
+:root:not(.light-theme) #work [class*="rounded-2xl"]:hover,
+:root:not(.light-theme) #services [class*="rounded-2xl"]:hover,
+:root:not(.light-theme) #contact [class*="rounded-2xl"]:hover {
+  border-color: rgba(232, 121, 249, 0.55);
+  box-shadow:
+    0 20px 44px -14px rgba(168, 85, 247, 0.24),
+    0 8px 22px -10px rgba(56, 189, 248, 0.16);
+}
+
+html.light-theme #work article:hover,
+html.light-theme #services article:hover,
+html.light-theme #contact article:hover,
+html.light-theme #work [class*="rounded-2xl"]:hover,
+html.light-theme #services [class*="rounded-2xl"]:hover,
+html.light-theme #contact [class*="rounded-2xl"]:hover {
+  border-color: rgba(225, 29, 72, 0.52);
+  box-shadow:
+    0 20px 44px -14px rgba(79, 70, 229, 0.22),
+    0 8px 22px -10px rgba(225, 29, 72, 0.16);
+}
+
+/* Subtle gradient text highlight on hovered card titles */
+:root:not(.light-theme) section ~ section article:hover h3,
+:root:not(.light-theme) section ~ section [class*="rounded-2xl"]:hover h3 {
+  background: linear-gradient(90deg, #38bdf8, #e879f9, #facc15);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lowerGlowSweep 3.2s ease infinite;
+}
+
+html.light-theme section ~ section article:hover h3,
+html.light-theme section ~ section [class*="rounded-2xl"]:hover h3 {
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lowerGlowSweep 3.2s ease infinite;
+}
+
+/* =========================================================
+   HERO360 OVERLAY TEXT & CTA BUTTON EFFECTS (BOTH THEMES)
+   ========================================================= */
+
+@keyframes heroCopyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes heroBtnShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes heroGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Right-side hero description paragraph */
+section[aria-label*="360"] .md\:col-start-9 > p {
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  animation: heroCopyFloat 5.8s ease-in-out infinite;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+:root:not(.light-theme) section[aria-label*="360"] .md\:col-start-9 > p:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.25);
+}
+
+html.light-theme section[aria-label*="360"] .md\:col-start-9 > p:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: rgba(99, 102, 241, 0.32);
+  color: #0f172a;
+  box-shadow: 0 12px 28px -10px rgba(79, 70, 229, 0.2);
+}
+
+/* Hero CTA buttons ("VIEW MY WORK" & "LET'S WORK TOGETHER") */
+section[aria-label*="360"] a[href="#work"],
+section[aria-label*="360"] a[href="#contact"] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+section[aria-label*="360"] a[href="#work"]::before,
+section[aria-label*="360"] a[href="#contact"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+section[aria-label*="360"] a[href="#work"]:hover::before,
+section[aria-label*="360"] a[href="#contact"]:hover::before {
+  animation: heroBtnShimmer 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root:not(.light-theme) section[aria-label*="360"] a[href="#work"]:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  background: linear-gradient(95deg, #ffffff 0%, #e0f2fe 50%, #fae8ff 100%);
+  box-shadow:
+    0 14px 30px -6px rgba(56, 189, 248, 0.45),
+    0 6px 18px -4px rgba(232, 121, 249, 0.35);
+}
+
+:root:not(.light-theme) section[aria-label*="360"] a[href="#contact"]:hover {
+  transform: translateY(-2.5px) scale(1.02);
+  border-color: rgba(232, 121, 249, 0.72);
+  background-color: rgba(192, 132, 252, 0.14);
+  box-shadow: 0 12px 26px -6px rgba(192, 132, 252, 0.35);
+}
+
+html.light-theme section[aria-label*="360"] a[href="#work"]:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  box-shadow:
+    0 14px 30px -6px rgba(79, 70, 229, 0.35),
+    0 6px 18px -4px rgba(225, 29, 72, 0.25);
+}
+
+html.light-theme section[aria-label*="360"] a[href="#contact"]:hover {
+  transform: translateY(-2.5px) scale(1.02);
+  border-color: rgba(124, 58, 237, 0.65);
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 26px -6px rgba(124, 58, 237, 0.24);
+}
+
+section[aria-label*="360"] a[href="#contact"] svg {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+section[aria-label*="360"] a[href="#contact"]:hover svg {
+  transform: translate(3px, -3px) scale(1.15);
+}
+
+/* Left-side hero headline subtle gradient hover & float */
+section[aria-label*="360"] .md\:col-span-4 > p {
+  letter-spacing: 0.28em;
+  transition: color 0.3s ease, letter-spacing 0.35s ease;
+}
+
+section[aria-label*="360"] .md\:col-span-4:hover > p {
+  letter-spacing: 0.33em;
+  color: #38bdf8;
+}
+
+html.light-theme section[aria-label*="360"] .md\:col-span-4:hover > p {
+  color: #4f46e5;
+}
+
+/* =========================================================
+   HERO EXTRA BUTTONS, STATUS BADGE & STACK CHIPS
+   ========================================================= */
+
+.hero-skill-chip,
+.hero-mini-btn {
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    box-shadow 0.26s ease,
+    background-color 0.26s ease,
+    color 0.26s ease;
+}
+
+:root:not(.light-theme) .hero-skill-chip:hover,
+:root:not(.light-theme) .hero-mini-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(56, 189, 248, 0.65);
+  background-color: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 10px 22px -8px rgba(56, 189, 248, 0.35);
+  color: #f0f9ff;
+}
+
+html.light-theme .hero-skill-chip,
+html.light-theme .hero-mini-btn {
+  background-color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(79, 70, 229, 0.26);
+  color: #1e1b4b;
+}
+
+html.light-theme .hero-skill-chip:hover,
+html.light-theme .hero-mini-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(225, 29, 72, 0.55);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.24);
+  color: #312e81;
+}
+
+html.light-theme section[aria-label*="360"] .bg-emerald-500\/10 {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+html.light-theme section[aria-label*="360"] .text-emerald-300 {
+  color: #065f46;
+}

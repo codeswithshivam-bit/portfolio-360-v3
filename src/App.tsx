@@ -96,13 +96,16 @@ export function App() {
         const accentLine = document.createElement('div');
         accentLine.setAttribute('aria-hidden', 'true');
         accentLine.style.cssText =
-          'height:1px;width:0%;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.45),rgba(251,191,36,0.45),transparent);';
+          'position:absolute;top:0;left:50%;transform:translateX(-50%);height:2px;width:0%;border-radius:9999px;pointer-events:none;z-index:20;background:linear-gradient(90deg,transparent,#2563eb,#7c3aed,#e11d48,#ea580c,transparent);';
         if (idx > 0) {
+          if (getComputedStyle(sec).position === 'static') {
+            sec.style.position = 'relative';
+          }
           sec.prepend(accentLine);
           cleanups.push(() => accentLine.remove());
           gsap.to(accentLine, {
             width: '100%',
-            duration: 1.1,
+            duration: 1.15,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: sec,
@@ -129,6 +132,10 @@ export function App() {
 
         const headings = sec.querySelectorAll('h2, h3, p');
         const cards = sec.querySelectorAll('article, [class*="rounded-2xl"], [class*="rounded-xl"]');
+        sec.querySelectorAll("img").forEach((im) => {
+          const box = im.closest("div");
+          if (box) box.classList.add("about-portrait-wrap");
+        });
 
         if (headings.length) {
           gsap.fromTo(
@@ -180,8 +187,8 @@ export function App() {
               el.style.setProperty('--spot-x', `${localX}px`);
               el.style.setProperty('--spot-y', `${localY}px`);
               gsap.to(el, {
-                rotateY: nx * 6,
-                rotateX: -ny * 6,
+                rotateY: nx * 6.5,
+                rotateX: -ny * 6.5,
                 transformPerspective: 900,
                 duration: 0.35,
                 ease: 'power2.out',
