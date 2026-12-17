@@ -1,3 +1,4 @@
+import React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -11,12 +12,38 @@ import { AboutAndMarquee } from './components/AboutAndMarquee';
 import { SelectedWork } from './components/SelectedWork';
 import { SkillsAndServices } from './components/SkillsAndServices';
 import { ProofAndContact } from './components/ProofAndContact';
+import { CommandPalette } from './components/CommandPalette';
+import { StatusDock } from './components/StatusDock';
+import { AmbientPolish } from './components/AmbientPolish';
+import { NotesPage, ProjectsPage, ResumePage } from './components/SubPages';
+import type { PageRoute } from './components/SubPages';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SECTION_LABELS = ['About', 'Work', 'Skills', 'Contact'];
 
+function getHashRoute(): PageRoute {
+  const h = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+  if (h === "projects" || h === "resume" || h === "notes") return h;
+  return "home";
+}
+
 export function App() {
+  const [route, setRoute] = React.useState<PageRoute>(() =>
+    typeof window === "undefined" ? "home" : getHashRoute()
+  );
+
+  React.useEffect(() => {
+    const onHash = () => setRoute(getHashRoute());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const navigate = (next: PageRoute) => {
+    setRoute(next);
+    window.location.hash = next === "home" ? "/" : "/" + next;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const [loadProgress, setLoadProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [activeLabel, setActiveLabel] = useState<string>('');
@@ -235,6 +262,13 @@ export function App() {
         <Preloader progress={loadProgress} isLoaded={isLoaded} />
         <CustomCursor />
         <Navbar />
+        {route === "projects" ? (
+        <ProjectsPage onNavigate={navigate} />
+      ) : route === "resume" ? (
+        <ResumePage onNavigate={navigate} />
+      ) : route === "notes" ? (
+        <NotesPage onNavigate={navigate} />
+      ) : (
         <main>
           <Hero360
             totalFrames={126}
@@ -251,6 +285,7 @@ export function App() {
             <ProofAndContact />
           </div>
         </main>
+      )}
         <button
           type="button"
           onClick={handleJumpNextSection}
@@ -262,6 +297,9 @@ export function App() {
           <span className="opacity-55">→</span>
         </button>
       </div>
+      <AmbientPolish />
+      <StatusDock />
+      <CommandPalette />
     </ThemeProvider>
   );
 }
